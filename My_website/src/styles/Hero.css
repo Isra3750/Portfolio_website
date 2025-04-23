@@ -1,0 +1,21 @@
+.hero {
+  text-align: center;
+  padding: 150px 20px;
+  background: #f9f9f9;
+  margin-top: 80px;
+}
+
+.hero__avatar {
+  background: #ccc;
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 20px;
+}
+
+.hero__btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
