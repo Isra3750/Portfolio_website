@@ -1,0 +1,21 @@
+.skills {
+    padding: 80px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .skills__title {
+    margin-bottom: 20px;
+  }
+  
+  .skills__grid {
+    display: grid;
+    gap: 10px;
+  }
+  
+  .skills__item {
+    background: #eee;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+  }

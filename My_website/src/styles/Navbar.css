@@ -3,19 +3,38 @@
     justify-content: space-between;
     align-items: center;
     padding: 20px 40px;
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     right: 0;
     background: #fff;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
     z-index: 100;
   }
   
-  .navbar__logo { margin: 0; }
-  .navbar__nav {}
+  .navbar__logo {
+    margin: 0;
+    font-size: large;
+  }
+  
+  .navbar__nav {
+    display: flex;
+  }
+  
   .navbar__link {
+    background: none;
+    border: none;
+    font: inherit;  /* inherit font settings */
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0;
     margin: 0 10px;
-    text-decoration: none;
     color: #333;
+    text-decoration: none;
+    outline: none;
+  }
+  
+  .navbar__link:hover {
+    color: rgb(156, 0, 0);
+    transition: 0.3s;
   }

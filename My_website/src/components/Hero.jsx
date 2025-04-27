@@ -1,14 +1,40 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import '../styles/Hero.css';
+import profileImg from '../Assets/profile2.jpg';
 
-const Hero = () => (
-  <section id="home" className="hero">
-    <div className="hero__avatar" />
-    <h3>Hello, I&apos;m</h3>
-    <h2>Isra Chokwatana</h2>
-    <p>Grad Student @ XXX University</p>
-    <button className="hero__btn">Enter Portfolio</button>
-  </section>
-);
+const Hero = () => {
+  // Add parallax effect
+  useEffect(() => {
+    const handleScroll = () => {
+      const offset = window.pageYOffset;
+      const hero = document.querySelector('.hero');
+      if (hero) {
+        hero.style.backgroundPosition = `center ${offset * 0.2}px`;
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+  // Render the hero section
+  return (
+    <section id="home" className="hero">
+      <div className="hero__content">
+        <img src={profileImg} className="hero__avatar" alt="Profile" />
+        <div className="hero__text">
+          <h1>Isra Chokwatana</h1>
+          <p className="hero__subtitle">
+            Graduate Student @ <span>Northeastern University</span>
+          </p>
+        </div>
+        <button className="hero__btn">Enter Portfolio</button>
+      </div>
+    </section>
+  );
+};
 
 export default Hero;

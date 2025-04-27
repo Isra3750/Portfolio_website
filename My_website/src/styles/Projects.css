@@ -1,0 +1,21 @@
+.projects {
+    padding: 80px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .projects__title {
+    margin-bottom: 20px;
+  }
+  
+  .projects__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  
+  .projects__item {
+    background: #eee;
+    height: 150px;
+    border-radius: 8px;
+  }

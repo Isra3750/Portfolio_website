@@ -1,0 +1,21 @@
+.experience {
+    padding: 80px 20px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .experience__title {
+    margin-bottom: 20px;
+  }
+  
+  .experience__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  
+  .experience__item {
+    background: #eee;
+    height: 80px;
+    border-radius: 8px;
+  }

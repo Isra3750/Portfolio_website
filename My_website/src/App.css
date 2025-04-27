@@ -1,0 +1,8 @@
+/* App.css or global.css */
+/*@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');*/
+
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+}
