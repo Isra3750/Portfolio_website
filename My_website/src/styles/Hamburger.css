@@ -1,0 +1,34 @@
+.hamburger {
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    justify-content: space-around;
+    flex-flow: column nowrap;
+    z-index: 10;
+}
+
+.burger {
+    width: 2rem;
+    height: 0.25rem;
+    border-radius: 10px;
+    background: white;
+    transform-origin: 1px;
+}
+
+/* Hamburger Menu Hide */
+.hamburger {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+        margin-left: 10px;
+        z-index: 100;
+    }
+
+    .hamburger.scrolled .burger {
+        background: black;
+        transform: translateX(-30px);
+    }
+}

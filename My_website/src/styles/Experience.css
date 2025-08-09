@@ -8,14 +8,19 @@
     margin-bottom: 20px;
   }
   
-  .experience__grid {
+  .experience__items {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 20px;
   }
-  
-  .experience__item {
-    background: #eee;
-    height: 80px;
-    border-radius: 8px;
+
+  .item1, .item2, .item3 {
+    height: 100px;
+    align-self: center;
+    padding: 10px;
+  }
+
+  .experience__item1, .experience__item2, .experience__item3 {
+    display: flex;
+    gap: 20px;
   }

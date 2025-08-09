@@ -20,6 +20,14 @@ const Hero = () => {
     };
   }, []);
 
+  // Scroll to portfolio section
+  const handleScrollToPortfolio = () => {
+    const portfolioSection = document.getElementById('about');
+    if (portfolioSection) {
+      portfolioSection.scrollIntoView({ behavior: 'smooth'});
+    }
+  };
+
   // Render the hero section
   return (
     <section id="home" className="hero">
@@ -31,7 +39,7 @@ const Hero = () => {
             Graduate Student @ <span>Northeastern University</span>
           </p>
         </div>
-        <button className="hero__btn">Enter Portfolio</button>
+        <button className="hero__btn" onClick={handleScrollToPortfolio}>Enter Portfolio</button>
       </div>
     </section>
   );
