@@ -1,21 +1,196 @@
 .projects {
-    padding: 80px 20px;
-    max-width: 800px;
-    margin: 0 auto;
+  padding: 80px 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.projects__title {
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+.projects__subtitle {
+  margin: 0 0 44px;
+  color: #6e6e73;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+/* ---------- Featured (Apple "essentials" style) ---------- */
+.projects__featured {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-bottom: 64px;
+}
+
+.pfeat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: 28px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #ffffff 0%, #f5f5f7 100%);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pfeat:hover {
+  transform: scale(1.02);
+}
+
+/* Solid white card so images with white backgrounds blend seamlessly */
+.pfeat--white {
+  background: #fff;
+}
+
+/* Text-on-top (default): text padded from top, image flush to bottom */
+.pfeat__head {
+  padding: 40px 28px 0;
+}
+
+/* Text-on-bottom variant: image flush to top, text padded at bottom */
+.pfeat--bottom {
+  flex-direction: column-reverse;
+}
+
+.pfeat--bottom .pfeat__head {
+  padding: 0 28px 40px;
+}
+
+.pfeat--bottom .pfeat__media {
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+
+.pfeat__title {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+  color: #1d1d1f;
+}
+
+.pfeat__meta {
+  margin: 0 0 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgb(200, 16, 46);
+}
+
+.pfeat__desc {
+  margin: 0;
+  color: #6e6e73;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.pfeat__media {
+  width: 100%;
+  height: 300px;
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pfeat__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Show the whole image, smaller, for screenshots / charts */
+.pfeat__media--contain .pfeat__img {
+  object-fit: contain;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* Let the image sit flush against the bottom edge of the card */
+.pfeat__media--flush-bottom .pfeat__img {
+  padding-bottom: 0;
+  object-position: bottom;
+}
+
+.pfeat__placeholder {
+  color: rgba(0, 0, 0, 0.35);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ---------- More projects (compact boxes) ---------- */
+.projects__more-title {
+  margin: 0 0 18px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #86868b;
+}
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.pmini {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #ffffff 0%, #f5f5f7 100%);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.pmini:hover {
+  transform: scale(1.02);
+}
+
+.pmini__title {
+  margin: 0;
+  font-size: 1rem;
+  color: #1d1d1f;
+}
+
+.pmini__desc {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: #6e6e73;
+}
+
+.pmini__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  /* Pin the tag row to the bottom so it lines up across cards */
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.pmini__tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #1d1d1f;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .projects__featured {
+    grid-template-columns: 1fr;
   }
-  
-  .projects__title {
-    margin-bottom: 20px;
-  }
-  
-  .projects__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
-  
-  .projects__item {
-    background: #eee;
-    height: 200px;
-    border-radius: 8px;
-  }
+}

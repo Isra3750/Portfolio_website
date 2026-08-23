@@ -1,6 +1,8 @@
 import React, { useEffect } from 'react';
 import '../styles/Hero.css';
 import profileImg from '../Assets/profile2.jpg';
+import { FaLinkedin, FaGithub } from 'react-icons/fa';
+import { FiChevronDown } from 'react-icons/fi';
 
 const Hero = () => {
   // Add parallax effect
@@ -39,7 +41,33 @@ const Hero = () => {
             Graduate Student @ <span>Northeastern University</span>
           </p>
         </div>
-        <button className="hero__btn" onClick={handleScrollToPortfolio}>Enter Portfolio</button>
+        <div className="hero__socials">
+          <a
+            className="hero__social"
+            href="https://www.linkedin.com/in/israchokwatana/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+          >
+            <FaLinkedin />
+          </a>
+          <a
+            className="hero__social"
+            href="https://github.com/Isra3750"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
+            <FaGithub />
+          </a>
+        </div>
+        <button
+          className="hero__scroll"
+          onClick={handleScrollToPortfolio}
+          aria-label="Scroll to portfolio"
+        >
+          <FiChevronDown />
+        </button>
       </div>
     </section>
   );

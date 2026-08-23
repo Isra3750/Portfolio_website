@@ -1,9 +1,8 @@
 import '../styles/Hamburger.css';
-import { useState } from 'react';
 
-const Hamburger = () => {
+const Hamburger = ({ isOpen }) => {
     return (
-        <div className="hamburger">
+        <div className={`hamburger ${isOpen ? 'open' : ''}`}>
             <div className="burger burger1"></div>
             <div className="burger burger2"></div>
             <div className="burger burger3"></div>

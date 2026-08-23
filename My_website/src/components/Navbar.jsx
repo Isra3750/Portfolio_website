@@ -73,27 +73,69 @@ const Navbar = () => {
     sethamburgerOpen(!hamburgerOpen);
   };
 
+  // Navigate to a section and close the mobile menu
+  const handleNavClick = (id) => {
+    handleScrollTo(id);
+    sethamburgerOpen(false);
+  };
+
+  // Lock background scroll while the full-screen mobile menu is open
+  useEffect(() => {
+    document.body.style.overflow = hamburgerOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [hamburgerOpen]);
+
   // Render the navbar
   return (
-    <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
-      <h1 className="navbar__logo">Isra C.</h1>
-      <nav className="navbar__nav">
-        <div className={`navbar__full ${hamburgerOpen ? 'open' : ''}`}>
+    <>
+      <header
+        className={`navbar ${scrolled ? 'navbar--scrolled' : ''} ${
+          hamburgerOpen ? 'navbar--menu-open' : ''
+        }`}
+      >
+        <h1 className="navbar__logo">Isra C.</h1>
+        <nav className="navbar__nav">
+          <div className="navbar__full">
+            {navItems.map((item) => (
+              <button
+                key={item}
+                className={`navbar__link ${activeSection === item.toLowerCase() ? 'active' : ''}`}
+                onClick={() => handleScrollTo(item.toLowerCase())}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+          <button
+            className="navbar__toggle"
+            onClick={toggleHamburgerMenu}
+            aria-label="Toggle navigation menu"
+            aria-expanded={hamburgerOpen}
+          >
+            <Hamburger isOpen={hamburgerOpen} />
+          </button>
+        </nav>
+      </header>
+
+      {/* Full-screen slide-down mobile menu (Apple style) */}
+      <div className={`mobile-menu ${hamburgerOpen ? 'open' : ''}`}>
+        <nav className="mobile-menu__nav">
           {navItems.map((item) => (
             <button
               key={item}
-              className={`navbar__link ${activeSection === item.toLowerCase() ? 'active' : ''}`}
-              onClick={() => handleScrollTo(item.toLowerCase())}
+              className={`mobile-menu__link ${
+                activeSection === item.toLowerCase() ? 'active' : ''
+              }`}
+              onClick={() => handleNavClick(item.toLowerCase())}
             >
               {item}
             </button>
           ))}
-        </div>
-        <div className={`hamburger ${scrolled ? 'scrolled' : ''}`} onClick={toggleHamburgerMenu}>
-          <Hamburger />
-        </div>
-      </nav>
-    </header>
+        </nav>
+      </div>
+    </>
   );
 };
 

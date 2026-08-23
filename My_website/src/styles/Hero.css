@@ -44,17 +44,40 @@
   color: white;
 }
 
-.hero__btn {
-  margin-top: 20px;
-  width: 140px;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: bold;
+.hero__socials {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 18px;
 }
 
-.hero__btn:hover {
-  background-color: rgb(200, 16, 46);
-  transition: all 0.3s ease;
+.hero__social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.9rem;
+  line-height: 1;
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.hero__social:hover {
+  color: rgb(200, 16, 46);
+}
+
+.hero__scroll {
+  margin-top: 32px;
+  padding: 6px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: white;
+  font-size: 2.4rem;
+  line-height: 1;
+  display: inline-flex;
+  transition: color 0.3s ease;
+}
+
+.hero__scroll:hover {
+  color: rgb(200, 16, 46);
 }

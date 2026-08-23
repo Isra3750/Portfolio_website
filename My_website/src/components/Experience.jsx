@@ -3,40 +3,70 @@ import '../styles/Experience.css';
 import Img1 from '../Assets/Logo_VSTECS.jpg';
 import Img2 from '../Assets/Logo_ENTEGRIS.svg';
 import Img3 from '../Assets/Logo_SPC.png';
+import ImgTU from '../Assets/Logo_Thammasat_university.svg';
+
+const experiences = [
+  {
+    role: 'Research Volunteer',
+    company: 'Thammasat University · AI Lab',
+    date: '2025',
+    logo: ImgTU,
+    description:
+      'Benchmarked eight time-series forecasting models on the S&P 500, cutting error up to 40% versus a linear baseline.',
+  },
+  {
+    role: 'Pre-Sales Engineer',
+    company: 'VST ECS',
+    date: '2024 – 2025',
+    logo: Img1,
+    description:
+      'Advised on Oracle technologies and built a Python tool that help generates TOR documents with semantic search.',
+  },
+  {
+    role: 'NPI Engineer Co-op',
+    company: 'Entegris',
+    date: '2023',
+    logo: Img2,
+    description:
+      'Involved in the development of an automated test fixtures and various projects, cutting board electrical test time by up to 97%.',
+  },
+  {
+    role: 'Data Analysis Intern',
+    company: 'SPC Sahapat',
+    date: '2019',
+    logo: Img3,
+    description:
+      'Applied machine learning to sales data to surface customer insights and purchasing trends.',
+  },
+];
 
 const Experience = () => (
   <section id="experience" className="experience">
-    <h2 className="experience__title">Professional Experiences</h2>
-    <div className="experience__items">
-      <div className="experience__item1">
-        <img src={Img1} className="item1"/>
-        <div className="item1_text">
-          <h3>VST ECS</h3>
-          <p>2024 - 2025</p>
-          <p>As a Pre-Sales Engineer, I provided technical expertise on Oracle technologies, 
-            automated the TOR process with Python and Flask, built GenAI demos 
-            using Oracle Database 23ai and APEX, and earned Oracle DBA and cloud certifications.</p>
+    <h2 className="experience__title">Experience</h2>
+    <p className="experience__subtitle">
+      Where I've gained experience within engineering, data, and automation thus far.
+    </p>
+
+    <div className="exp">
+      {experiences.map((item) => (
+        <div className="exp__item" key={item.company}>
+          <div className="exp__badge">
+            {item.logo ? (
+              <img src={item.logo} alt={item.company} />
+            ) : (
+              <span className="exp__monogram">{item.monogram}</span>
+            )}
+          </div>
+          <div className="exp__content">
+            <div className="exp__head">
+              <h3 className="exp__role">{item.role}</h3>
+              <span className="exp__date">{item.date}</span>
+            </div>
+            <div className="exp__company">{item.company}</div>
+            <p className="exp__desc">{item.description}</p>
+          </div>
         </div>
-      </div>
-      <div className="experience__item2">
-        <img src={Img2} className="item2"/>
-        <div className="item2_text">
-          <h3>Entegris</h3>
-          <p>2023</p>
-          <p>As an NPI Engineer Co-op, 
-            I helped reduce AIBT profiler testing time by 97%, set up automation systems like an epoxy dispensing robot, 
-            and supported dielectric materials testing initiatives.</p>
-        </div>
-      </div>
-      <div className="experience__item3">
-        <img src={Img3} className="item3"/>
-        <div className="item3_text">
-          <h3>Sahapat (SPC)</h3>
-          <p>2019</p>
-          <p>As a Data Analysis Intern, I applied machine learning techniques to sales data, 
-            uncovering customer insights and purchasing trends to support business analysis.</p>
-        </div>
-      </div>
+      ))}
     </div>
   </section>
 );

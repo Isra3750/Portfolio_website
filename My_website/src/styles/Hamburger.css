@@ -1,34 +1,54 @@
+/* Toggle button wrapper (click/tap target) — hidden on desktop */
+.navbar__toggle {
+    display: none;
+    background: none;
+    border: none;
+    padding: 4px;
+    margin-left: 10px;
+    cursor: pointer;
+    outline: none;
+}
+
 .hamburger {
-    width: 2rem;
-    height: 2rem;
+    width: 1.75rem;
+    height: 1.4rem;
     display: flex;
-    justify-content: space-around;
     flex-flow: column nowrap;
-    z-index: 10;
+    justify-content: space-between;
 }
 
 .burger {
-    width: 2rem;
-    height: 0.25rem;
+    width: 100%;
+    height: 0.2rem;
     border-radius: 10px;
     background: white;
-    transform-origin: 1px;
+    transform-origin: center;
+    transition: transform 0.3s ease, opacity 0.3s ease, background 0.3s ease;
 }
 
-/* Hamburger Menu Hide */
-.hamburger {
-    display: none;
+/* Dark bars once the navbar sits on the light (scrolled) background,
+   or when the light full-screen menu is open */
+.navbar--scrolled .burger,
+.navbar--menu-open .burger {
+    background: #1d1d1f;
 }
 
+/* Animate the three bars into an "X" when the menu is open */
+.hamburger.open .burger1 {
+    transform: translateY(0.6rem) rotate(45deg);
+}
+
+.hamburger.open .burger2 {
+    opacity: 0;
+}
+
+.hamburger.open .burger3 {
+    transform: translateY(-0.6rem) rotate(-45deg);
+}
+
+/* Show the toggle only on mobile / narrow screens */
 @media (max-width: 768px) {
-    .hamburger {
+    .navbar__toggle {
         display: flex;
-        margin-left: 10px;
-        z-index: 100;
-    }
-
-    .hamburger.scrolled .burger {
-        background: black;
-        transform: translateX(-30px);
     }
 }

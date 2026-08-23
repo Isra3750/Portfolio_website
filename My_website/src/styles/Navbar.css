@@ -39,10 +39,12 @@
 
 .navbar__nav {
   display: flex;
+  align-items: center;
 }
 
-.navbar_full {
+.navbar__full {
   display: flex;
+  align-items: center;
 }
 
 .navbar__link {
@@ -72,27 +74,88 @@
   color: rgb(200, 16, 46);
 }
 
-/* Media Queries and when hamburger button is clicked*/
+/* When the full-screen menu is open, force dark logo/bars over the light panel */
+.navbar--menu-open .navbar__logo {
+  color: #1d1d1f;
+}
+
+/* ---------- Full-screen slide-down mobile menu (Apple style) ---------- */
+.mobile-menu {
+  display: none; /* hidden on desktop */
+}
+
 @media (max-width: 768px) {
+  /* Hide the inline desktop links on mobile — the overlay handles nav */
   .navbar__full {
-    display: none;         /* keep it out of the way */
-  }
-  .navbar__full.open {
-    display: flex;         /* dropdown appears */
-    position: absolute;    /* for when we do show it */
-    top: 85px;             /* adjust to your header height */
-    left: 0;
-    right: 0;
-    background: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    flex-direction: column;        /* stack items vertically */
-    border-radius: 20px;
-    gap: 30px;
-    padding: 20px;
-  }
-  .navbar__link {
-    margin: 0px;
+    display: none;
   }
 
+  .mobile-menu {
+    display: block;
+    position: fixed;
+    inset: 0;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 90; /* below the navbar (100) so the close "X" stays clickable */
+    padding: 90px 40px 40px;
+    box-sizing: border-box;
+    background: rgba(245, 245, 247, 0.8);
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    /* Start hidden above the viewport, then slide down */
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.35s ease, visibility 0s linear 0.5s;
+  }
+
+  .mobile-menu.open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.35s ease, visibility 0s linear 0s;
+  }
+
+  .mobile-menu__nav {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-menu__link {
+    background: none;
+    border: none;
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    color: #1d1d1f;
+    font-size: 1.7rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    /* Each link eases in slightly after the panel starts sliding */
+    opacity: 0;
+    transform: translateY(-14px);
+    transition: opacity 0.3s ease, transform 0.3s ease, color 0.2s ease;
+  }
+
+  .mobile-menu.open .mobile-menu__link {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Staggered entrance for a subtle Apple-like cascade */
+  .mobile-menu.open .mobile-menu__link:nth-child(1) { transition-delay: 0.12s; }
+  .mobile-menu.open .mobile-menu__link:nth-child(2) { transition-delay: 0.17s; }
+  .mobile-menu.open .mobile-menu__link:nth-child(3) { transition-delay: 0.22s; }
+  .mobile-menu.open .mobile-menu__link:nth-child(4) { transition-delay: 0.27s; }
+  .mobile-menu.open .mobile-menu__link:nth-child(5) { transition-delay: 0.32s; }
+  .mobile-menu.open .mobile-menu__link:nth-child(6) { transition-delay: 0.37s; }
+
+  .mobile-menu__link:hover,
+  .mobile-menu__link.active {
+    color: rgb(200, 16, 46);
+  }
 }
