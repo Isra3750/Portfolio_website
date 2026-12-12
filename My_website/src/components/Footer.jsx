@@ -1,10 +1,13 @@
-import React from 'react';
-import '../styles/Footer.css';
+import { FiArrowUp } from 'react-icons/fi'
+import '../styles/Footer.css'
 
-const Footer = () => (
-  <footer className="footer">
-    <p>© {new Date().getFullYear()} Isra Chokwatana</p>
-  </footer>
-);
-
-export default Footer;
+export default function Footer() {
+  return (
+    <footer>
+      <div className="wrap">
+        <p>© {new Date().getFullYear()} Isra Chokwatana</p>
+        <a href="#home">Back to top <FiArrowUp /></a>
+      </div>
+    </footer>
+  )
+}

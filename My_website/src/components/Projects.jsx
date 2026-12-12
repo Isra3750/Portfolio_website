@@ -1,55 +1,43 @@
-import React from 'react';
+import { useRef, useState } from 'react';
+import { FiArrowUpRight, FiPlus, FiX } from 'react-icons/fi';
 import '../styles/Projects.css';
 import torImg from '../Assets/TOR_website.png';
 import windImg from '../Assets/Windhawks.png';
 import entegrisImg from '../Assets/Entegris_fixture_example.png';
 import dartsImg from '../Assets/Darts_Time_series.jpg';
 
-/*
- * ─────────────────────────────────────────────────────────────
- *  HOW TO ADD A PROJECT IMAGE (featured cards)
- *  1. Drop your image into  src/Assets/  (e.g. tor.jpg)
- *  2. Import it at the top:  import torImg from '../Assets/tor.jpg';
- *  3. Set it on the project below:  image: torImg
- *  Until then, a colored placeholder panel is shown.
- * ─────────────────────────────────────────────────────────────
- */
-
 const featuredProjects = [
   {
     title: 'TOR Automation',
     meta: 'VST ECS · 2024 – 2025',
-    description:
-      'Flask web app that auto-generates Terms of Reference compliance documents, scoring each customer requirement against a 100+ vendor datasheet library with an ONNX semantic-similarity model and exporting a color-coded, review-ready spreadsheet.',
+    summary: 'Matching customer requirements against 100+ vendor datasheets.',
+    description: 'I built a Flask app to draft Terms of Reference compliance documents. An ONNX model scores how closely each customer requirement matches the vendor datasheets. The app exports a color-coded spreadsheet so the team can review each match.',
     image: torImg,
-    contain: true,
-    accent: 'linear-gradient(160deg, #eef1f5 0%, #dfe4ea 100%)',
+    theme: 'tor',
   },
   {
     title: 'Wind Turbine Control',
     meta: 'Collegiate Wind Competition · 2022 – 2023',
-    description:
-      'Owned the turbine-side control system: an Arduino state machine driving blade pitch and braking from live RPM feedback, holding the turbine in its operating range across 5–22 m/s winds and validated in wind-tunnel testing.',
+    summary: 'Controlling blade pitch and braking in winds from 5 to 22 m/s.',
+    description: 'I led development of the turbine-side control system for the UMass Lowell Windhawks. An Arduino state machine used live rotor speed readings to adjust blade pitch and apply the brake. We validated the controller in a wind tunnel.',
     image: windImg,
-    accent: 'linear-gradient(160deg, #dcefff 0%, #c2e1ff 100%)',
+    theme: 'wind',
   },
   {
     title: 'Entegris Test & Dispensing',
     meta: 'Entegris · 2023',
-    description:
-      'Translated electrical test requirements into a 60-probe bed-of-nails fixture and automated the data acquisition, cutting board test time from 4 hours to 5 minutes. Also set the baseline programs for robotic epoxy dispensing.',
+    summary: 'Cutting circuit board test time from four hours to five minutes.',
+    description: 'I translated electrical test requirements into a 60-probe bed-of-nails fixture and automated data collection. I also created the initial programs for a robot that dispensed epoxy.',
     image: entegrisImg,
-    accent: 'linear-gradient(160deg, #f0ece8 0%, #e2dbd4 100%)',
+    theme: 'fixture',
   },
   {
     title: 'S&P 500 Forecasting',
     meta: 'Thammasat University · AI Lab · 2025',
-    description:
-      'Benchmarked eight forecasting models — Naïve and ARIMA through LightGBM, LSTM, and N-BEATS — on weekly S&P 500 closes across three horizons, cutting MAE up to 40% below the linear-trend baseline.',
+    summary: 'Comparing eight models across three forecasting horizons.',
+    description: 'I benchmarked models including Naïve, ARIMA, LightGBM, LSTM and N-BEATS on weekly S&P 500 closing prices. The best results reduced mean absolute error by up to 40% compared with a linear trend.',
     image: dartsImg,
-    contain: true,
-    flushBottom: true,
-    accent: 'linear-gradient(160deg, #e3f4ee 0%, #cdebe0 100%)',
+    theme: 'darts',
   },
 ];
 
@@ -110,60 +98,91 @@ const otherProjects = [
   },
 ];
 
-const Projects = () => (
-  <section id="projects" className="projects">
-    <h2 className="projects__title">Projects</h2>
-    <p className="projects__subtitle">
-      A selection of things I've built across software, hardware, and everything in between.
-    </p>
+function Turbine() {
+  return (
+    <svg className="turbine" viewBox="0 0 500 300" aria-hidden="true">
+      <g transform="translate(270 155) rotate(16)">
+        <g stroke="white" strokeWidth=".7" fill="none" opacity=".48">
+          <circle r="125" strokeDasharray="4 4" />
+          <circle r="134" />
+          <circle r="148" opacity=".5"/>
+          <path d="M-170 0H170M0 -170V170" strokeDasharray="8 6"/>
+        </g>
+        <path d="M-6 0L-12 225H12L6 0" fill="#b7cce8" transform="rotate(-16)" />
+        <g className="blades">
+          {[0, 120, 240].map(angle => (
+            <g key={angle} transform={`rotate(${angle})`}>
+              <path d="M-4 0L-11 -29Q-11 -53 4 -124Q7 -129 7 -119L5 0Z" fill="white" />
+              <path d="M-4 0L-11 -29L4 -124L-3 -30L2 0Z" fill="#dce7f2" />
+            </g>
+          ))}
+        </g>
+        <circle r="12" fill="#afc7df" />
+        <circle r="9" cx="1" cy="-2" fill="white" />
+      </g>
+    </svg>
+  )
+}
 
-    {/* Featured — Apple "essentials" style */}
-    <div className="projects__featured">
-      {featuredProjects.map((p, i) => (
-        // Alternate text placement per position: top, bottom / bottom, top
-        <article
-          className={`pfeat ${i === 1 || i === 2 ? 'pfeat--bottom' : ''} ${
-            p.contain ? 'pfeat--white' : ''
-          }`}
-          key={p.title}
-        >
-          <div className="pfeat__head">
-            <h3 className="pfeat__title">{p.title}</h3>
-            <p className="pfeat__meta">{p.meta}</p>
-            <p className="pfeat__desc">{p.description}</p>
-          </div>
-          <div
-            className={`pfeat__media ${p.contain ? 'pfeat__media--contain' : ''} ${
-              p.flushBottom ? 'pfeat__media--flush-bottom' : ''
-            }`}
-            style={p.image ? undefined : { background: p.accent }}
-          >
-            {p.image ? (
-              <img src={p.image} alt={p.title} className="pfeat__img" />
-            ) : (
-              <span className="pfeat__placeholder">Add project image</span>
-            )}
-          </div>
-        </article>
-      ))}
-    </div>
+function ProjectVisual({ project }) {
+  return (
+    <span className={`visual visual--${project.theme}`} aria-hidden="true">
+      {project.theme === 'wind' && <Turbine />}
+      <img src={project.image} alt="" loading="lazy" />
+    </span>
+  )
+}
 
-    {/* The rest — compact boxes */}
-    <h3 className="projects__more-title">More Projects</h3>
-    <div className="projects__grid">
-      {otherProjects.map((p) => (
-        <article className="pmini" key={p.title}>
-          <h4 className="pmini__title">{p.title}</h4>
-          <p className="pmini__desc">{p.description}</p>
-          <div className="pmini__tags">
-            {p.tags.map((tag) => (
-              <span className="pmini__tag" key={tag}>{tag}</span>
-            ))}
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
-);
+export default function Projects() {
+  const [selected, setSelected] = useState(null)
+  const dialog = useRef(null)
 
-export default Projects;
+  function showProject(project) {
+    setSelected(project)
+    dialog.current.showModal()
+    dialog.current.scrollTop = 0
+  }
+
+  return (
+    <section id="projects" className="section projects">
+      <div className="wrap">
+        <h2 className="section-title">Selected projects</h2>
+        <div className="featured">
+          {featuredProjects.map(project => (
+            <button className="project" key={project.title} onClick={() => showProject(project)}
+              aria-haspopup="dialog" aria-label={`View details for ${project.title}`}>
+              <ProjectVisual project={project} />
+              <span className="project__title">{project.title}<FiArrowUpRight /></span>
+              <span className="body-copy">{project.summary}</span>
+            </button>
+          ))}
+        </div>
+        <dialog ref={dialog} className="project-modal" aria-labelledby="project-title"
+          onClick={event => { if (event.target === event.currentTarget) dialog.current.close() }}>
+          <button className="close" aria-label="Close project" onClick={() => dialog.current.close()}><FiX /></button>
+          {selected && (
+            <article>
+              <ProjectVisual project={selected} />
+              <div>
+                <p className="project__meta">{selected.meta}</p>
+                <h3 id="project-title" className="subheading">{selected.title}</h3>
+                <p className="body-copy">{selected.description}</p>
+              </div>
+            </article>
+          )}
+        </dialog>
+        <h3 className="subheading">More projects</h3>
+        {otherProjects.map(project => (
+          <details key={project.title}>
+            <summary>
+              <span>{project.title}</span>
+              <small>{project.tags.join('  /  ')}</small>
+              <FiPlus aria-hidden="true" />
+            </summary>
+            <p className="body-copy">{project.description}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  )
+}

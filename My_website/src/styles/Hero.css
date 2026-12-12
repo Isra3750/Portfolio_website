@@ -1,83 +1,90 @@
 .hero {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  background-size: cover;
-  background-attachment: scroll;
-  background-position: top center;
-  background-blend-mode: multiply;
-  background-image: linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.9),
-      rgba(0, 0, 0, 0.2)
-    ),
-    url('../Assets/bkk_skyline.jpg');
-  margin-top: 0px;
+  min-height: 100svh;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 110px 5% 60px;
+  background: #151417;
+  color: white;
   text-align: center;
 }
-
-.hero__avatar {
-  border-radius: 60%;
-  width: 200px;
-  height: 200px;
-  margin: 0 auto 20px;
+.hero__skyline, .hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
   object-fit: cover;
-  object-position: 60% 50%;
-  /*border: rgb(141, 15, 15) solid 5px;*/
-  border: white solid 5px;
+  object-position: 50% 15%;
 }
-
-.hero__subtitle {
-  margin: 10px 0 10px 0; /* top right bottom left */
-  color: white;
+.hero::before {
+  content: "";
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 44% 42% at 50% 60%, #08080fd1, transparent),
+    linear-gradient(180deg, #070811d9, #130e173d 30%, #0d0c144d 64%, #080810a3);
 }
-
-.hero span {
-  color: rgb(200, 16, 46);
-  font-weight: bold;
+.hero__content {
+  display: grid;
+  justify-items: center;
+  animation: enter .75s cubic-bezier(.2,.7,.25,1) backwards;
 }
-
+@keyframes enter {
+  from { opacity: 0; transform: translateY(16px); }
+}
+.hero__avatar {
+  width: clamp(144px, 23svh, 200px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 45%;
+  border-radius: 50%;
+  border: 4px solid white;
+  margin-bottom: 24px;
+}
 .hero h1 {
-  font-size: 3rem;
-  margin: 0px;
-  color: white;
+  font-size: clamp(2rem, 10vw, 4rem);
+  letter-spacing: -.045em;
+  line-height: 1.08;
 }
-
-.hero__socials {
-  display: flex;
-  justify-content: center;
-  gap: 18px;
-  margin-top: 18px;
+.hero p {
+  margin-top: 12px;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  letter-spacing: -.015em;
+  text-shadow: 0 1px 8px #000b;
 }
-
-.hero__social {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 1.9rem;
-  line-height: 1;
-  transition: color 0.3s ease, transform 0.3s ease;
+.hero strong { color: #ff5364; }
+.hero__socials { display: flex; gap: 10px; margin-top: 18px; }
+.hero a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 1.95rem;
+  transition: color .25s, transform .25s;
 }
+.hero a:hover { transform: translateY(-3px); color: var(--bright); }
+.hero .hero__scroll { margin-top: 28px; font-size: 2.4rem; }
+.hero .hero__scroll:hover { transform: translateY(5px); }
 
-.hero__social:hover {
-  color: rgb(200, 16, 46);
+@supports (animation-timeline: view()) {
+  .hero { view-timeline-name: --skyline; }
+  .hero__skyline {
+    animation: parallax linear both;
+    animation-timeline: --skyline;
+    animation-range: exit 0% exit 100%;
+  }
+  @keyframes parallax { to { transform: translateY(16%); } }
 }
-
-.hero__scroll {
-  margin-top: 32px;
-  padding: 6px;
-  border: none;
-  background: none;
-  cursor: pointer;
-  color: white;
-  font-size: 2.4rem;
-  line-height: 1;
-  display: inline-flex;
-  transition: color 0.3s ease;
+@media (max-width: 650px) {
+  .hero__skyline { object-position: 65% center; }
+  .hero::before { background: linear-gradient(#090912b8, #15101a57 28%, #090912ba 62%, #09091287); }
+  .hero strong { display: block; }
+  .hero__avatar { width: clamp(130px, 40vw, 175px); }
 }
-
-.hero__scroll:hover {
-  color: rgb(200, 16, 46);
+@media (max-height: 650px) {
+  .hero { padding-block: 90px 25px; }
+  .hero__avatar { width: 120px; margin-bottom: 17px; }
+  .hero .hero__scroll { margin-top: 12px; }
 }

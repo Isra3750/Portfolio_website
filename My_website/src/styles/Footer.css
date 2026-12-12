@@ -1,6 +1,11 @@
-.footer {
-    text-align: center;
-    padding: 20px;
-    font-size: 0.8rem;
-    color: #777;
-  }
+footer { background: #121217; color: white; }
+footer .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 30px;
+  font-size: clamp(.76rem, 3.3vw, .95rem);
+}
+footer p { color: #ccc; }
+footer a { display: flex; gap: 6px; align-items: center; }
+footer a:hover svg { color: var(--bright); }
