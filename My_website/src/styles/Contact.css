@@ -6,7 +6,6 @@
     url('../Assets/bkk_skyline.jpg') center 32% / cover;
   color: white;
 }
-.contact .section-title::after { color: var(--bright); }
 .contact a, .contact__socials { display: flex; gap: 10px; align-items: center; justify-content: center; }
 .contact a { width: fit-content; transition: color .25s; }
 .contact a:hover { color: #ff6575; }
